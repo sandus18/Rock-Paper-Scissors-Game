@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Game Zone — Rock Paper Scissors</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-md fixed-top py-3">
+  <div class="container">
+    <a class="navbar-brand" href="#home">MINI<span> GAME ZONE</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" style="border-color:var(--gold);">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#games">Games</a></li>
+        <li class="nav-item"><a class="nav-link" href="#score">Score</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============  HERO ============ -->
+<header id="home" class="hero">
+  <span class="hero-bg-icon rock">R</span>
+  <span class="hero-bg-icon paper">P</span>
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <p class="section-eyebrow mb-3">Free Browser Arcade</p>
+        <h1 class="hero-title mb-4">MINI GAME<br>ZONE<span class="accent">.</span></h1>
+        <p class="hero-lede mb-4">
+          A tiny arcade for quick, no-download games you can play on any break.
+          First up: the classic hand-duel — Rock, Paper, Scissors — rebuilt with
+          a real scoreboard and a proper clash animation.
+        </p>
+        <a href="#games" class="btn btn-arcade">Enter the Arena →</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ GAMES  ============ -->
+<section id="games" class="py-5 py-md-6" style="padding-top:5rem;padding-bottom:5rem;">
+  <div class="container">
+    <p class="section-eyebrow mb-2">Games</p>
+    <h2 class="mb-2">Rock · Paper · Scissors</h2>
+    <p class="text-muted mb-5" style="max-width:600px;color:var(--text-muted)!important;">
+      Rock blunts Scissors. Scissors cuts Paper. Paper covers Rock.
+      Pick your move — the CPU picks at random, and the arena settles it.
+    </p>
+
+    <div class="arena-wrap">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-5">
+          <div class="platform" id="playerPlatform">
+            <div class="platform-label">YOU</div>
+            <div class="gesture-display" id="playerGesture">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"></circle></svg>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="vs-divider">VS</div>
+        </div>
+        <div class="col-md-5">
+          <div class="platform" id="cpuPlatform">
+            <div class="platform-label">CPU</div>
+            <div class="gesture-display" id="cpuGesture">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"></circle></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <div id="resultStamp" class="result-stamp">READY</div>
+        <p id="resultDetail" class="result-detail mb-0"></p>
+      </div>
+
+      <div class="row g-3 mt-4 justify-content-center">
+        <div class="col-4 col-md-3">
+          <button class="gesture-btn rock-c" data-choice="rock">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"></circle></svg>
+            Rock
+            <small>Crushes Scissors</small>
+          </button>
+        </div>
+        <div class="col-4 col-md-3">
+          <button class="gesture-btn paper-c" data-choice="paper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="4" width="14" height="16" rx="2"></rect></svg>
+            Paper
+            <small>Covers Rock</small>
+          </button>
+        </div>
+        <div class="col-4 col-md-3">
+          <button class="gesture-btn scissors-c" data-choice="scissors">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.5" y2="15.5"></line><line x1="8.5" y1="8.5" x2="20" y2="20"></line></svg>
+            Scissors
+            <small>Cuts Paper</small>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCORE ============ -->
+<section id="score" class="py-5" style="padding-top:2rem;padding-bottom:6rem;">
+  <div class="container">
+    <p class="section-eyebrow mb-2">Score</p>
+    <h2 class="mb-4">Scoreboard</h2>
+
+    <div class="scoreboard row g-0">
+      <div class="col-4 score-cell">
+        <div class="score-label">Player</div>
+        <div class="score-value you mono" id="playerScore">0</div>
+      </div>
+      <div class="col-4 score-cell">
+        <div class="score-label">Computer</div>
+        <div class="score-value cpu mono" id="cpuScore">0</div>
+      </div>
+      <div class="col-4 score-cell">
+        <div class="score-label">Draws</div>
+        <div class="score-value draw mono" id="drawScore">0</div>
+      </div>
+    </div>
+
+    <div class="text-center mt-4">
+      <button class="btn btn-reset" id="resetBtn">Reset Score</button>
+    </div>
+  </div>
+</section>
+
+<footer class="py-4 text-center">
+  <div class="container">
+    <p class="mb-0 mono" style="font-size:.85rem;">Mini Game Zone — built with HTML, CSS, Bootstrap &amp; vanilla JS.</p>
+  </div>
+</footer>
+
+<div class="arcade-toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="./script.js"></script>
+
+</body>
+</html>
