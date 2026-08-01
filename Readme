@@ -1,7 +1,6 @@
 Mini Game Zone
 
- A simple and interactive **Rock Paper Scissors** game built using **HTML, CSS, Bootstrap 5, and Vanilla JavaScript**. The game features a responsive design,
- animated gameplay, and a persistent scoreboard using Local Storage.
+ A simple and interactive **Rock Paper Scissors** game built using **HTML, CSS, Bootstrap 5, and Vanilla JavaScript**. The game features a responsive design, animated gameplay, and a persistent scoreboard using Local Storage.
 
 Live Demo
 
